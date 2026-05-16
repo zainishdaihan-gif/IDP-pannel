@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — IDP</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #0d0e14;
+    color: #e0e0e0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .card {
+    background: #1a1b22;
+    border: 1px solid #2a2b35;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 480px;
+    padding: 36px 32px 30px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  }
+
+  .logo {
+    text-align: center;
+    margin-bottom: 6px;
+  }
+  .logo span {
+    font-size: 22px;
+    font-weight: 800;
+    color: #a9dfd8;
+    letter-spacing: 1px;
+  }
+  .logo small {
+    display: block;
+    font-size: 11px;
+    color: #555;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  h2 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+    text-align: center;
+  }
+  .subtitle {
+    font-size: 12px;
+    color: #555;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .divider {
+    height: 1px;
+    background: #2a2b35;
+    margin: 20px 0;
+  }
+
+  label {
+    display: block;
+    font-size: 11px;
+    color: #888;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  input[type="text"],
+  input[type="password"],
+  input[type="number"] {
+    width: 100%;
+    padding: 11px 14px;
+    background: #0d0e14;
+    border: 1px solid #2a2b35;
+    border-radius: 9px;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    margin-bottom: 14px;
+    transition: border-color 0.2s;
+  }
+  input:focus {
+    border-color: #a9dfd8;
+  }
+
+  input[type="file"] {
+    width: 100%;
+    padding: 10px 0;
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 10px;
+    cursor: pointer;
+  }
+
+  .photo-preview {
+    display: none;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding: 10px;
+    background: #0d0e14;
+    border-radius: 10px;
+    border: 1px solid #2a2b35;
+  }
+  .photo-preview img {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #a9dfd8;
+  }
+  .photo-preview span {
+    font-size: 12px;
+    color: #a9dfd8;
+  }
+
+  .btn-unlock,
+  .btn-save {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    background: #a9dfd8;
+    color: #0d0e14;
+    transition: opacity 0.2s;
+  }
+  .btn-unlock:hover,
+  .btn-save:hover { opacity: 0.88; }
+
+  .err {
+    color: #fc003c;
+    font-size: 12px;
+    margin-top: -10px;
+    margin-bottom: 12px;
+    display: none;
+  }
+
+  .success-msg {
+    display: none;
+    text-align: center;
+    color: #a9dfd8;
+    font-size: 13px;
+    margin-top: 14px;
+    padding: 10px;
+    background: rgba(169,223,216,0.08);
+    border-radius: 8px;
+    border: 1px solid rgba(169,223,216,0.2);
+  }
+
+  .dashboard-link {
+    display: block;
+    text-align: center;
+    margin-top: 18px;
+    font-size: 13px;
+    color: #555;
+    text-decoration: none;
+  }
+  .dashboard-link:hover { color: #a9dfd8; }
+
+  /* sections */
+  #pwSection {}
+  #adminSection { display: none; }
+
+  .field-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 16px;
+  }
+  @media (max-width: 480px) {
+    .card { padding: 24px 18px 20px; }
+    .field-group { grid-template-columns: 1fr; }
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 10px;
+    background: rgba(169,223,216,0.12);
+    color: #a9dfd8;
+    border-radius: 4px;
+    padding: 2px 7px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="logo">
+    <span>IDP</span>
+    <small>Admin Panel</small>
+  </div>
+
+  <!-- ===== PASSWORD SECTION ===== -->
+  <div id="pwSection">
+    <div class="divider"></div>
+    <h2>🔐 Secure Login</h2>
+    <p class="subtitle">Enter admin password to access panel</p>
+
+    <label>Admin Password</label>
+    <input type="password" id="pwInput" placeholder="Enter password..."
+      onkeydown="if(event.key==='Enter') checkPassword()" autocomplete="off" />
+    <p class="err" id="pwErr">❌ Wrong password. Try again.</p>
+    <button class="btn-unlock" onclick="checkPassword()">Unlock Panel</button>
+  </div>
+
+  <!-- ===== ADMIN SECTION ===== -->
+  <div id="adminSection">
+    <div class="divider"></div>
+    <h2>Edit Dashboard Data</h2>
+    <p class="subtitle">Changes save instantly to localStorage</p>
+
+    <!-- Earnings -->
+    <div class="field-group">
+      <div>
+        <label>Today's Earning (₹)</label>
+        <input type="number" id="inp_today" placeholder="e.g. 500" />
+      </div>
+      <div>
+        <label>Last 7 Days (₹)</label>
+        <input type="number" id="inp_days7" placeholder="e.g. 3500" />
+      </div>
+      <div>
+        <label>Last 30 Days (₹)</label>
+        <input type="number" id="inp_days30" placeholder="e.g. 15000" />
+      </div>
+      <div>
+        <label>All Time Earning (₹)</label>
+        <input type="number" id="inp_alltime" placeholder="e.g. 100000" />
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Profile -->
+    <label>Username</label>
+    <input type="text" id="inp_username" placeholder="e.g. Zainish" />
+
+    <label>Profile Photo</label>
+    <input type="file" id="inp_photo" accept="image/*" onchange="previewPhoto(this)" />
+    <div class="photo-preview" id="photoPreview">
+      <img id="photoPreviewImg" src="" alt="Preview" />
+      <span>New photo preview</span>
+    </div>
+
+    <button class="btn-save" onclick="saveAll()">💾 Save All Changes</button>
+
+    <div class="success-msg" id="successMsg">
+      ✓ Saved successfully! Dashboard will show updated values on next load.
+    </div>
+
+    <a class="dashboard-link" href="idigitalprenuer_pannel.html">← Back to Dashboard</a>
+  </div>
+</div>
+
+<script>
+(function () {
+  var PASS    = 'IDPzai3322';
+  var LS_KEY  = 'idp_admin_data';
+
+  /* ---- helpers ---- */
+  function getData() {
+    try { return JSON.parse(localStorage.getItem(LS_KEY)) || {}; }
+    catch (e) { return {}; }
+  }
+  function setData(d) {
+    localStorage.setItem(LS_KEY, JSON.stringify(d));
+  }
+
+  /* ---- password check ---- */
+  window.checkPassword = function () {
+    var val = document.getElementById('pwInput').value;
+    var err = document.getElementById('pwErr');
+    if (val === PASS) {
+      document.getElementById('pwSection').style.display   = 'none';
+      document.getElementById('adminSection').style.display = 'block';
+      err.style.display = 'none';
+      prefillFields();
+    } else {
+      err.style.display = 'block';
+      document.getElementById('pwInput').value = '';
+      document.getElementById('pwInput').focus();
+    }
+  };
+
+  /* ---- prefill fields with saved data ---- */
+  function prefillFields() {
+    var d = getData();
+    document.getElementById('inp_today').value    = d.today    || '';
+    document.getElementById('inp_days7').value    = d.days7    || '';
+    document.getElementById('inp_days30').value   = d.days30   || '';
+    document.getElementById('inp_alltime').value  = d.alltime  || '';
+    document.getElementById('inp_username').value = d.username || '';
+
+    if (d.profilePhoto && d.profilePhoto.length > 10) {
+      document.getElementById('photoPreviewImg').src = d.profilePhoto;
+      document.getElementById('photoPreview').style.display = 'flex';
+    }
+  }
+
+  /* ---- photo preview ---- */
+  window.previewPhoto = function (input) {
+    var file = input.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function (e) {
+      document.getElementById('photoPreviewImg').src = e.target.result;
+      document.getElementById('photoPreview').style.display = 'flex';
+    };
+    reader.readAsDataURL(file);
+  };
+
+  /* ---- save all ---- */
+  window.saveAll = function () {
+    var existing = getData();
+    var photoFile = document.getElementById('inp_photo').files[0];
+
+    function doSave(photoDataUrl) {
+      var newData = {
+        today        : document.getElementById('inp_today').value.trim(),
+        days7        : document.getElementById('inp_days7').value.trim(),
+        days30       : document.getElementById('inp_days30').value.trim(),
+        alltime      : document.getElementById('inp_alltime').value.trim(),
+        username     : document.getElementById('inp_username').value.trim() || existing.username || '',
+        profilePhoto : photoDataUrl || existing.profilePhoto || ''
+      };
+      setData(newData);
+
+      // show success
+      var msg = document.getElementById('successMsg');
+      msg.style.display = 'block';
+      setTimeout(function () { msg.style.display = 'none'; }, 4000);
+    }
+
+    if (photoFile) {
+      var reader = new FileReader();
+      reader.onload = function (e) { doSave(e.target.result); };
+      reader.readAsDataURL(photoFile);
+    } else {
+      doSave(null);
+    }
+  };
+
+  /* ---- auto-focus password on load ---- */
+  document.addEventListener('DOMContentLoaded', function () {
+    document.getElementById('pwInput').focus();
+  });
+
+})();
+</script>
+</body>
+</html>

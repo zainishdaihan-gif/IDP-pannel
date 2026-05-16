@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Affilate Panel</title>
+    <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#15161C" />
+        <link rel="icon" type="image/x-icon" href="https://idpdefault.s3.ap-south-1.amazonaws.com/68a2c106bafa7.jpg" />
+        <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
+        <link href="https://idigitalpreneur.com/public/affiliatepanel/css/smalldevice.css?v=1772773719" rel="stylesheet" media="(min-width: 990px) and (max-width: 1600px)" />
+        <link href="https://idigitalpreneur.com/public/affiliatepanel/css/largedevice.css?v=1772773714" rel="stylesheet" media="(min-width: 1601px)" />
+        <link href="https://idigitalpreneur.com/public/affiliatepanel/css/iOSstyle.css?v=1761200001" rel="stylesheet" media="(min-width: 990px) and (max-width: 1600px)" />
+        <!-- <link href="https://idigitalpreneur.com/public/affiliatepanel/css/tablestyle.css" rel="stylesheet" media="(min-width: 991px)" /> -->
+        <link href="https://idigitalpreneur.com/public/affiliatepanel/css/qualify.css?v=1773398959" rel="stylesheet" />
+        <link href="https://idigitalpreneur.com/public/affiliatepanel/css/qualifyResponsive.css?v=1771312066" rel="stylesheet" />
+        <link href="https://idigitalpreneur.com/public/affiliatepanel/css/responsive.css?v=1772774818" rel="stylesheet" media="(max-width: 990px)" />
+        <link href="https://idigitalpreneur.com/public/affiliatepanel/css/responsive2.css?v=1769166405" rel="stylesheet" media="(max-width: 990px)" />
+        <link href="https://idigitalpreneur.com/public/affiliatepanel/css/tableresponsive.css?v=1754905294" rel="stylesheet" media="(max-width: 990px)" />
+        <link href="https://idigitalpreneur.com/public/affiliatepanel/plugins/bootstrap.min.css?v=1750066233" rel="stylesheet" />
+        <link href="https://idigitalpreneur.com/public/affiliatepanel/css/flip-clock.css?v=1754905288" rel="stylesheet" />
+        <link rel="stylesheet" href="https://idigitalpreneur.com/public/affiliatepanel/plugins/swiper-bundle.min.css?v=1750066233" />
+        <link href="https://cdn.jsdelivr.net/npm/cropperjs@1.5.13/dist/cropper.min.css" rel="stylesheet">
+          <link href="https://idigitalpreneur.com/public/affiliatepanel/css/NewStyle.css?v=1778835764" rel="stylesheet" />
+          <script src="https://idigitalpreneur.com/public/affiliatepanel/plugins/bootstrap.bundle.min.js"></script>
+          <meta name="csrf-token" content="TRDqWEwz0e8id4SN5cfuNl6jOVplnLUGO4lHkCV3">
+          </head>
+          <body>
+            <!-- Start Header -->
+            <script>
+    // Disable Right Click
+    document.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+    });
+
+    // Disable F12, Ctrl+Shift+I, Ctrl+U, Ctrl+Shift+C
+    document.onkeydown = function(e) {
+        if (
+            e.key === "F12" ||
+            (e.ctrlKey && e.shiftKey && ['I', 'C', 'J'].includes(e.key.toUpperCase())) ||
+            (e.ctrlKey && e.key.toUpperCase() === 'U')
+        ) {
+            e.preventDefault();
+            return false;
+        }
+    };
+
+    // Disable dragging to new tab
+    document.addEventListener('dragstart', function(e) {
+        e.preventDefault();
+    });
+
+    /*(function() {
+        let devtoolsOpen = false;
+        const threshold = 160; // height/width diff for console window
+
+        setInterval(function() {
+            const widthThreshold = window.outerWidth - window.innerWidth > threshold;
+            const heightThreshold = window.outerHeight - window.innerHeight > threshold;
+
+            if (widthThreshold || heightThreshold) {
+                if (!devtoolsOpen) {
+                    devtoolsOpen = true;
+                    // Redirect if DevTools opened
+                    window.location.href = "/"; // 🔹 change "/" to your homepage or error page
+                }
+            } else {
+                devtoolsOpen = false;
+            }
+        }, 1000);
+    })();*/
+</script>
+            <header>
+              <div class="logo">
+                <a href="https://idigitalpreneur.com">
+                  <img src="https://idigitalpreneur.com/public/img/idp-colored-logo_.png" alt="IDP Logo" />
+                </a>
+              </div>
+              <div class="links">
+                <ul>
+                  <!-- <li>
+                  <a href="javascript:void(0)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                      <path d="M18.4444 20L11.4444 13C10.8889 13.4444 10.25 13.7963 9.52778 14.0556C8.80556 14.3148 8.03704 14.4444 7.22222 14.4444C5.2037 14.4444 3.49556 13.7452 2.09778 12.3467C0.700001 10.9481 0.000741329 9.24 5.8789e-07 7.22222C-0.000740153 5.20444 0.698519 3.4963 2.09778 2.09778C3.49704 0.699259 5.20519 0 7.22222 0C9.23926 0 10.9478 0.699259 12.3478 2.09778C13.7478 3.4963 14.4467 5.20444 14.4444 7.22222C14.4444 8.03704 14.3148 8.80556 14.0556 9.52778C13.7963 10.25 13.4444 10.8889 13 11.4444L20 18.4444L18.4444 20ZM7.22222 12.2222C8.61111 12.2222 9.79185 11.7363 10.7644 10.7644C11.737 9.79259 12.223 8.61185 12.2222 7.22222C12.2215 5.83259 11.7356 4.65222 10.7644 3.68111C9.79333 2.71 8.61259 2.2237 7.22222 2.22222C5.83185 2.22074 4.65148 2.70704 3.68111 3.68111C2.71074 4.65519 2.22445 5.83556 2.22222 7.22222C2.22 8.60889 2.7063 9.78963 3.68111 10.7644C4.65593 11.7393 5.8363 12.2252 7.22222 12.2222Z" fill="#A9DFD8" />
+                    </svg>
+                  </a>
+                </li> -->
+                <li>
+                  <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#earningVideoPopup" title="Play Demo Video">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#ffffff" class="bi bi-play-circle" viewBox="0 0 16 16">
+                      <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
+                      <path d="M6.271 5.055a.5.5 0 0 1 .52.038l3.5 2.5a.5.5 0 0 1 0 .814l-3.5 2.5A.5.5 0 0 1 6 10.5v-5a.5.5 0 0 1 .271-.445" />
+                    </svg>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://idigitalpreneur.com/affiliate/profile">
+                    <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/6987c1a4137a5.jpg" alt="50e2bbc23961dfb1fb031d40ddc0d9f18d6f6392.jpg" />
+                  </a>
+                </li>
+                <li id="opennav">
+                  <a href="javascript:void(0)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
+                      <path d="M20.8333 18.2292C21.2346 18.2294 21.6204 18.384 21.9108 18.6609C22.2012 18.9378 22.3739 19.3158 22.3932 19.7166C22.4125 20.1174 22.2768 20.5103 22.0144 20.8138C21.7519 21.1173 21.3827 21.3082 20.9833 21.3469L20.8333 21.3542H4.16663C3.76536 21.354 3.37955 21.1994 3.08914 20.9225C2.79873 20.6456 2.62599 20.2676 2.6067 19.8668C2.58742 19.466 2.72308 19.0731 2.98556 18.7696C3.24804 18.4661 3.61723 18.2752 4.01663 18.2365L4.16663 18.2292H20.8333ZM20.8333 10.9375C21.2477 10.9375 21.6451 11.1022 21.9381 11.3952C22.2312 11.6882 22.3958 12.0856 22.3958 12.5C22.3958 12.9144 22.2312 13.3119 21.9381 13.6049C21.6451 13.8979 21.2477 14.0625 20.8333 14.0625H4.16663C3.75223 14.0625 3.3548 13.8979 3.06177 13.6049C2.76875 13.3119 2.60413 12.9144 2.60413 12.5C2.60413 12.0856 2.76875 11.6882 3.06177 11.3952C3.3548 11.1022 3.75223 10.9375 4.16663 10.9375H20.8333ZM20.8333 3.64587C21.2477 3.64587 21.6451 3.81049 21.9381 4.10352C22.2312 4.39655 22.3958 4.79397 22.3958 5.20837C22.3958 5.62277 22.2312 6.0202 21.9381 6.31323C21.6451 6.60625 21.2477 6.77087 20.8333 6.77087H4.16663C3.75223 6.77087 3.3548 6.60625 3.06177 6.31323C2.76875 6.0202 2.60413 5.62277 2.60413 5.20837C2.60413 4.79397 2.76875 4.39655 3.06177 4.10352C3.3548 3.81049 3.75223 3.64587 4.16663 3.64587H20.8333Z" fill="#A9DFD8" />
+                    </svg>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </header>
+          <!-- End Header -->
+          <!-- Start Aside -->
+          <aside>
+            <div class="logo">
+              <a href="https://idigitalpreneur.com">
+                <img src="https://idigitalpreneur.com/public/img/idp-colored-logo_.png" alt="IDP Logo" />
+              </a>
+            </div>
+            <div class="sidelink">
+              <ul>
+                <li class="d-lg-none">
+                  <a href="https://idigitalpreneur.com/dashboard-home" class="">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#87888C" class="bi bi-arrow-bar-left" viewBox="0 0 16 16">
+                      <path fill-rule="evenodd" d="M12.5 15a.5.5 0 0 1-.5-.5v-13a.5.5 0 0 1 1 0v13a.5.5 0 0 1-.5.5M10 8a.5.5 0 0 1-.5.5H3.707l2.147 2.146a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L3.707 7.5H9.5a.5.5 0 0 1 .5.5" />
+                    </svg>
+                    <span>Course Panel</span>
+                  </a>
+                </li>
+                <p class="d-lg-none">Affilate Links</p>
+                <li>
+                  <a href="https://idigitalpreneur.com/affiliate/dashboard" class="">
+                    <span>
+                      <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/dashboard.svg" alt="dashboard.svg" /> <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/dashboard-hover.svg" alt="dashboard.svg" />
+                    </span>
+                    <span>Dashboard</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://idigitalpreneur.com/affiliate/earning" class="active">
+                    <span>
+                      <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/earning.svg" alt="earning.svg" /> <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/earning-hover.svg" alt="earning.svg" />
+                    </span> <span>Earnings</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://idigitalpreneur.com/affiliate/leaderboard" class="">
+                    <span>
+                      <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/tiers.svg" alt="tiers.svg" /> <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/tiers-hover.svg" alt="tiers.svg" />
+                    </span>
+                    <span>Leaderboard</span>
+                  </a>
+                </li>
+                <p>Customers</p>
+                <li>
+                  <a href="https://idigitalpreneur.com/affiliate/marketing-tools" class="">
+                    <span>
+                      <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/mtools.svg" alt="mtools.svg" /> <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/mtools-hover.svg" alt="mtools.svg" />
+                    </span>
+                    <span>M-Tools</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://idigitalpreneur.com/affiliate/trainning" class="">
+                    <span>
+                      <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/training.svg" alt="training.svg" /> <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/training-hover.svg" alt="training.svg" />
+                    </span>
+                    <span>Trainings</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://idigitalpreneur.com/affiliate/kyc" class="locked ">
+                    <span>
+                      <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/kyc.svg" alt="kyc.svg" /> <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/kyc-hover.svg" alt="kyc.svg" />
+                    </span>
+                    <span>KYC</span>
+                  </a>
+                </li>
+                <p>Teams</p>
+                <li>
+                  <a href="https://idigitalpreneur.com/affiliate/link-generator" class="">
+                    <span>
+                      <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/leaderboard.svg" alt="leaderboard.svg" /> <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/leaderboard-hover.svg" alt="leaderboard.svg" />
+                    </span>
+                    <span>Link Gen</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://idigitalpreneur.com/affiliate/referral-payout" class="">
+                    <span>
+                      <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/referral.svg" alt="referral.svg" /> <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/referral-hover.svg" alt="referral.svg" />
+                    </span>
+                    <span>Ref Info</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://idigitalpreneur.com/affiliate/qualification" class="">
+                    <span>
+                      <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/qualification.svg" alt="qualification.svg" /> <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/qualification-hover.svg" alt="qualification.svg" />
+                    </span>
+                    <span>Qualification</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://idigitalpreneur.com/affiliate/rewards" class="">
+                    <span>
+                      <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/rewards.svg" alt="rewards.svg" /> <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/rewards-hover.svg" alt="rewards.svg" />
+                    </span>
+                    <span>Achievements</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://idigitalpreneur.com/affiliate/community-links" class="">
+                    <span>
+                      <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/6a0700bad76d1.jpg" alt="community.svg" /> <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/6a0700464c245.jpg" alt="community.svg" />
+                    </span>
+                    <span>Community</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://idigitalpreneur.com/logout">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M6.59961 4.36407C4.94276 4.36407 3.59961 5.70722 3.59961 7.36407V16.6368C3.59961 18.2936 4.94275 19.6368 6.59961 19.6368H17.3996C19.0564 19.6368 20.3996 18.2936 20.3996 16.6368V7.36407C20.3996 5.70722 19.0564 4.36407 17.3996 4.36407H6.59961ZM12.6253 5.89161C11.5207 5.89161 10.6253 6.78704 10.6253 7.89161V16.1098C10.6253 17.2143 11.5207 18.1098 12.6253 18.1098H16.7198C17.8244 18.1098 18.7198 17.2143 18.7198 16.1098V7.89161C18.7198 6.78704 17.8244 5.89161 16.7198 5.89161H12.6253Z" fill="white" />
+                    </svg>
+                    <span>Log Out</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </aside>
+          <!-- Start Aside -->
+          <main>
+            <!-- Start Greeting -->
+            <section class="greeting">
+              <div class="message">
+                <h1>
+                  <span>Hello,</span> zainish <img src="https://idigitalpreneur.com/public/affiliatepanel/images/theme-icons/5595ae53150774af55347d8fd217bfe3.png" alt="5595ae53150774af55347d8fd217bfe3.png" />
+                </h1>
+              </div>
+              <div class="quicklinks">
+                <ul>
+                  <!-- <li>
+                  <a href="javascript:void(0)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="23" height="26" viewBox="0 0 23 26" fill="none">
+                      <path d="M22.594 18.3849L20.1411 13.8563V9.14127C20.1411 4.43361 16.3111 0.603638 11.6035 0.603638C6.8958 0.603638 3.06583 4.43361 3.06583 9.14127V13.8563L0.61283 18.3848C0.501589 18.5902 0.445601 18.8209 0.450352 19.0544C0.455103 19.2879 0.520431 19.5161 0.639933 19.7167C0.759436 19.9174 0.929013 20.0836 1.13205 20.1989C1.33509 20.3143 1.56462 20.375 1.79816 20.375H6.68118C6.66756 20.5244 6.66068 20.6743 6.66056 20.8243C6.66056 22.1353 7.18132 23.3925 8.10829 24.3195C9.03525 25.2464 10.2925 25.7672 11.6034 25.7672C12.9143 25.7672 14.1716 25.2464 15.0985 24.3195C16.0255 23.3925 16.5462 22.1353 16.5462 20.8243C16.5462 20.6727 16.539 20.5231 16.5256 20.375H21.4086C21.6422 20.375 21.8717 20.3143 22.0747 20.1989C22.2777 20.0835 22.4472 19.9173 22.5667 19.7167C22.6862 19.5161 22.7515 19.2878 22.7562 19.0544C22.761 18.8209 22.7052 18.5902 22.594 18.3849ZM14.7489 20.8243C14.7493 21.2566 14.6605 21.6843 14.4882 22.0807C14.3159 22.4772 14.0637 22.8338 13.7474 23.1285C13.4311 23.4231 13.0575 23.6494 12.6499 23.7932C12.2422 23.937 11.8093 23.9952 11.3782 23.9643C10.947 23.9333 10.5269 23.8138 10.144 23.6133C9.76107 23.4127 9.42361 23.1353 9.15266 22.7985C8.88171 22.4617 8.68308 22.0727 8.56918 21.6557C8.45528 21.2388 8.42854 20.8028 8.49065 20.375H14.7162C14.7378 20.5238 14.7487 20.674 14.7489 20.8243ZM2.55256 18.5776L4.86322 14.3119V9.14127C4.86322 7.35365 5.57335 5.63924 6.83739 4.3752C8.10143 3.11116 9.81584 2.40103 11.6035 2.40103C13.3911 2.40103 15.1055 3.11116 16.3695 4.3752C17.6336 5.63924 18.3437 7.35365 18.3437 9.14127V14.3119L20.6542 18.5776H2.55256Z" fill="white" />
+                      <circle cx="18.431" cy="5.09896" r="4.49532" fill="#FC003C" />
+                    </svg>
+                  </a>
+                </li> -->
+                <li>
+                  <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#earningVideoPopup" title="Play Demo Video">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#ffffff" class="bi bi-play-circle" viewBox="0 0 16 16">
+                      <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
+                      <path d="M6.271 5.055a.5.5 0 0 1 .52.038l3.5 2.5a.5.5 0 0 1 0 .814l-3.5 2.5A.5.5 0 0 1 6 10.5v-5a.5.5 0 0 1 .271-.445" />
+                    </svg>
+                  </a>
+                </li>
+                <li>
+                  <div class="dropdown">
+                    <button type="button" class="btn" data-bs-toggle="dropdown"> <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/6987c1a4137a5.jpg" alt="50e2bbc23961dfb1fb031d40ddc0d9f18d6f6392.jpg" /> <svg xmlns="http://www.w3.org/2000/svg" width="19" height="10" viewBox="0 0 19 10" fill="none">
+                      <path d="M18.3154 2.18262C18.3161 2.37448 18.2737 2.56405 18.1915 2.7374C18.1093 2.91075 17.9892 3.06347 17.8402 3.18434L10.1347 9.38729C9.90491 9.57618 9.61667 9.67944 9.3192 9.67944C9.02174 9.67944 8.7335 9.57618 8.5037 9.38729L0.798169 2.96602C0.535902 2.74803 0.370973 2.43478 0.339663 2.09519C0.308353 1.7556 0.413228 1.41748 0.631215 1.15522C0.849203 0.89295 1.16245 0.728021 1.50204 0.696711C1.84163 0.665401 2.17975 0.770275 2.44202 0.988263L9.32562 6.72888L16.2092 1.1809C16.3977 1.02386 16.6273 0.924102 16.8707 0.893435C17.1141 0.862767 17.3613 0.902472 17.5828 1.00785C17.8044 1.11323 17.9912 1.27988 18.121 1.48807C18.2508 1.69626 18.3183 1.93728 18.3154 2.18262Z" fill="white" />
+                    </svg>
+                  </button>
+                  <ul class="dropdown-menu">
+                    <li>
+                      <a class="dropdown-item" href="https://idigitalpreneur.com/affiliate/profile">
+                        <span>
+                          <svg xmlns="http://www.w3.org/2000/svg" width="8" height="7" viewBox="0 0 8 7" fill="none">
+                            <path d="M3.76911 3.26667C3.31995 3.26667 2.93543 3.10674 2.61557 2.78688C2.29571 2.46702 2.13578 2.0825 2.13578 1.63334C2.13578 1.18417 2.29571 0.799654 2.61557 0.479793C2.93543 0.159931 3.31995 0 3.76911 0C4.21828 0 4.6028 0.159931 4.92266 0.479793C5.24252 0.799654 5.40245 1.18417 5.40245 1.63334C5.40245 2.0825 5.24252 2.46702 4.92266 2.78688C4.6028 3.10674 4.21828 3.26667 3.76911 3.26667ZM0.502441 6.53335V5.39001C0.502441 5.15862 0.562058 4.94601 0.681292 4.75219C0.800525 4.55837 0.958687 4.41028 1.15578 4.30793C1.57772 4.09695 2.00647 3.93879 2.44203 3.83344C2.87758 3.72809 3.31995 3.67528 3.76911 3.67501C4.21828 3.67474 4.66064 3.72755 5.0962 3.83344C5.53176 3.93934 5.96051 4.0975 6.38245 4.30793C6.57981 4.41001 6.73811 4.5581 6.85734 4.75219C6.97658 4.94629 7.03606 5.15889 7.03579 5.39001V6.53335H0.502441Z" fill="#A9DFD8" />
+                          </svg>
+                        </span>
+                        Edit Your Profile</a>
+                      </li>
+                      <li>
+                        <a class="dropdown-item" href="https://idigitalpreneur.com/dashboard-home">
+                          <span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="5" height="5" viewBox="0 0 5 5" fill="none">
+                              <path d="M4.77947 4.81553C4.74999 4.8155 4.72104 4.80705 4.69554 4.79103L1.51263 2.79472C1.48725 2.77877 1.46617 2.75587 1.45153 2.72832C1.43688 2.70077 1.42917 2.66954 1.42917 2.63774C1.42917 2.60595 1.43688 2.57471 1.45153 2.54716C1.46617 2.51961 1.48725 2.49671 1.51263 2.48076L4.69554 0.484461C4.721 0.468495 4.74989 0.460073 4.77931 0.460042C4.80873 0.460011 4.83763 0.468372 4.86312 0.484283C4.8886 0.500195 4.90977 0.523097 4.9245 0.550685C4.93922 0.578273 4.94698 0.609575 4.94699 0.641443V4.63404C4.94699 4.68218 4.92935 4.72834 4.89793 4.76237C4.86651 4.7964 4.8239 4.81553 4.77947 4.81553ZM0.591431 0.459961H0.926474V4.81553H0.591431V0.459961Z" fill="#A9DFD8" />
+                            </svg>
+                          </span>
+                          Back to Dashboard</a>
+                        </li>
+                        <li>
+                          <a class="dropdown-item" href="https://idigitalpreneur.com/logout">
+                            <span>
+                              <svg xmlns="http://www.w3.org/2000/svg" width="8" height="7" viewBox="0 0 8 7" fill="none">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M6.0043 6.53333C6.27789 6.53333 6.54028 6.43008 6.73374 6.24629C6.9272 6.0625 7.03589 5.81324 7.03589 5.55332V0.979981C7.03589 0.720068 6.9272 0.470801 6.73374 0.287015C6.54028 0.103229 6.27789 -2.09808e-05 6.0043 -2.09808e-05H3.94111C3.66752 -2.09808e-05 3.40513 0.103229 3.21166 0.287015C3.0182 0.470801 2.90952 0.720068 2.90952 0.979981V5.55332C2.90952 5.81324 3.0182 6.0625 3.21166 6.24629C3.40513 6.43008 3.66752 6.53333 3.94111 6.53333H6.0043ZM2.4649 4.80428C2.40042 4.86552 2.31297 4.89992 2.22179 4.89992C2.13061 4.89992 2.04316 4.86552 1.97868 4.80428L0.603221 3.49761C0.538756 3.43635 0.502542 3.35327 0.502542 3.26665C0.502542 3.18003 0.538756 3.09696 0.603221 3.0357L1.97868 1.72903C2.04353 1.66952 2.13039 1.6366 2.22055 1.63734C2.31071 1.63809 2.39696 1.67244 2.46071 1.73301C2.52447 1.79358 2.56063 1.87551 2.56142 1.96116C2.5622 2.04681 2.52754 2.12933 2.4649 2.19094L1.67642 2.93998H4.62884C4.72004 2.93998 4.8075 2.9744 4.87199 3.03566C4.93648 3.09693 4.9727 3.18001 4.9727 3.26665C4.9727 3.35329 4.93648 3.43638 4.87199 3.49764C4.8075 3.5589 4.72004 3.59332 4.62884 3.59332H1.67642L2.4649 4.34237C2.52937 4.40363 2.56558 4.4867 2.56558 4.57332C2.56558 4.65994 2.52937 4.74302 2.4649 4.80428Z" fill="#A9DFD8" />
+                              </svg>
+                            </span>
+                            Log Out</a>
+                          </li>
+                        </ul>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </section>
+              <!-- End Greeting -->
+              <!--  -->
+              <section class="earningInsight">
+                <div id="earningCounter">
+                  <div class="row mb4">
+                    <div class="col-lg-8">
+                      <div class="heading">
+                        <div class="row">
+                          <div class="col-6">
+                            <h2>Earnings Insights</h2>
+                            <p>Performance Summary</p>
+                          </div>
+                          <div class="col-6">
+                            <ul class="earningInsightFilter">
+                              <li>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                  viewBox="0 0 16 16" fill="none">
+                                  <path
+                                    d="M0 13.6C0 14.96 1.04 16 2.4 16H13.6C14.96 16 16 14.96 16 13.6V7.2H0V13.6ZM13.6 1.6H12V0.8C12 0.32 11.68 0 11.2 0C10.72 0 10.4 0.32 10.4 0.8V1.6H5.6V0.8C5.6 0.32 5.28 0 4.8 0C4.32 0 4 0.32 4 0.8V1.6H2.4C1.04 1.6 0 2.64 0 4V5.6H16V4C16 2.64 14.96 1.6 13.6 1.6Z"
+                                    fill="#A9DFD8" />
+                                  </svg>
+                                  <input type="text" name="dates" id="" readonly>
+                                  </li>
+                                  <li class="dropdown country">
+                                    <button type="button" class="btn " data-bs-toggle="dropdown">
+                                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                        viewBox="0 0 16 16" fill="none">
+                                        <path
+                                          d="M8 0C12.4184 0 16 3.5816 16 8C16 12.4184 12.4184 16 8 16C3.5816 16 0 12.4184 0 8C0 3.5816 3.5816 0 8 0ZM9.6 9.12L8.3488 10.1208C8.30488 10.156 8.26887 10.2 8.24312 10.25C8.21737 10.3 8.20247 10.3549 8.19937 10.4111C8.19627 10.4672 8.20506 10.5234 8.22516 10.576C8.24526 10.6285 8.27621 10.6762 8.316 10.716L9.3072 11.7072C9.49914 11.8994 9.639 12.1372 9.7136 12.3984L9.8536 12.8888C9.91165 13.0946 10.0148 13.2848 10.1555 13.4457C10.2962 13.6067 10.471 13.7342 10.6672 13.8192C11.4327 13.468 12.1213 12.9691 12.6936 12.3512L12.5064 10.8496C12.4736 10.5884 12.3769 10.3392 12.2248 10.1243C12.0727 9.9094 11.8699 9.73535 11.6344 9.6176L10.4584 9.0288C10.3216 8.96033 10.168 8.93252 10.0158 8.94869C9.8637 8.96485 9.71938 9.0243 9.6 9.12ZM8 1.6C7.02087 1.59935 6.05468 1.82364 5.17597 2.25557C4.29726 2.68751 3.52953 3.31553 2.932 4.0912L2.8 4.268V5.616C2.7999 6.1044 2.94881 6.58121 3.22684 6.98275C3.50487 7.38429 3.8988 7.69145 4.356 7.8632L4.4984 7.9112L5.5304 8.2272C6.6288 8.5632 7.6984 7.6696 7.592 6.5504L7.5768 6.4344L7.4368 5.5952C7.40586 5.40931 7.44154 5.21846 7.53755 5.05629C7.63356 4.89413 7.78373 4.77107 7.9616 4.7088L8.048 4.6848L8.5376 4.5728C8.81539 4.50931 9.07765 4.39081 9.30889 4.22431C9.54014 4.0578 9.73569 3.84666 9.88401 3.60335C10.0323 3.36004 10.1304 3.08948 10.1724 2.80764C10.2145 2.52581 10.1996 2.23841 10.1288 1.9624C9.44485 1.72189 8.725 1.59935 8 1.6Z"
+                                          fill="#A9DFD8" />
+                                        </svg>
+                                      </button>
+                                      <ul class="dropdown-menu">
+                                        <!-- Search box -->
+                                        <li>
+                                          <input type="text" class="form-control dropdown-search" placeholder="Search country...">
+                                          </li>
+                                          <li>
+                                            <hr class="dropdown-divider">
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="1">Afghanistan</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="2">Aland Islands</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="3">Albania</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="4">Algeria</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="5">American Samoa</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="6">Andorra</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="7">Angola</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="8">Anguilla</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="9">Antarctica</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="10">Antigua And Barbuda</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="11">Argentina</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="12">Armenia</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="13">Aruba</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="14">Australia</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="15">Austria</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="16">Azerbaijan</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="17">The Bahamas</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="18">Bahrain</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="19">Bangladesh</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="20">Barbados</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="21">Belarus</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="22">Belgium</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="23">Belize</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="24">Benin</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="25">Bermuda</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="26">Bhutan</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="27">Bolivia</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="28">Bosnia and Herzegovina</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="29">Botswana</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="30">Bouvet Island</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="31">Brazil</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="32">British Indian Ocean Territory</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="33">Brunei</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="34">Bulgaria</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="35">Burkina Faso</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="36">Burundi</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="37">Cambodia</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="38">Cameroon</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="39">Canada</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="40">Cape Verde</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="41">Cayman Islands</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="42">Central African Republic</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="43">Chad</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="44">Chile</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="45">China</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="46">Christmas Island</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="47">Cocos (Keeling) Islands</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="48">Colombia</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="49">Comoros</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="50">Congo</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="51">Democratic Republic of the Congo</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="52">Cook Islands</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="53">Costa Rica</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="54">Cote D&#039;Ivoire (Ivory Coast)</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="55">Croatia</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="56">Cuba</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="57">Cyprus</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="58">Czech Republic</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="59">Denmark</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="60">Djibouti</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="61">Dominica</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="62">Dominican Republic</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="63">East Timor</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="64">Ecuador</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="65">Egypt</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="66">El Salvador</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="67">Equatorial Guinea</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="68">Eritrea</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="69">Estonia</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="70">Ethiopia</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="71">Falkland Islands</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="72">Faroe Islands</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="73">Fiji Islands</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="74">Finland</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="75">France</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="76">French Guiana</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="77">French Polynesia</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="78">French Southern Territories</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="79">Gabon</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="80">Gambia The</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="81">Georgia</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="82">Germany</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="83">Ghana</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="84">Gibraltar</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="85">Greece</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="86">Greenland</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="87">Grenada</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="88">Guadeloupe</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="89">Guam</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="90">Guatemala</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="91">Guernsey and Alderney</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="92">Guinea</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="93">Guinea-Bissau</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="94">Guyana</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="95">Haiti</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="96">Heard Island and McDonald Islands</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="97">Honduras</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="98">Hong Kong S.A.R.</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="99">Hungary</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="100">Iceland</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="101">India</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="102">Indonesia</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="103">Iran</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="104">Iraq</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="105">Ireland</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="106">Israel</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="107">Italy</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="108">Jamaica</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="109">Japan</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="110">Jersey</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="111">Jordan</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="112">Kazakhstan</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="113">Kenya</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="114">Kiribati</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="115">North Korea</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="116">South Korea</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="117">Kuwait</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="118">Kyrgyzstan</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="119">Laos</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="120">Latvia</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="121">Lebanon</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="122">Lesotho</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="123">Liberia</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="124">Libya</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="125">Liechtenstein</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="126">Lithuania</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="127">Luxembourg</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="128">Macau S.A.R.</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="129">North Macedonia</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="130">Madagascar</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="131">Malawi</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="132">Malaysia</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="133">Maldives</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="134">Mali</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="135">Malta</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="136">Man (Isle of)</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="137">Marshall Islands</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="138">Martinique</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="139">Mauritania</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="140">Mauritius</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="141">Mayotte</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="142">Mexico</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="143">Micronesia</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="144">Moldova</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="145">Monaco</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="146">Mongolia</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="147">Montenegro</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="148">Montserrat</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="149">Morocco</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="150">Mozambique</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="151">Myanmar</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="152">Namibia</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="153">Nauru</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="154">Nepal</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="155">Bonaire, Sint Eustatius and Saba</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="156">Netherlands</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="157">New Caledonia</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="158">New Zealand</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="159">Nicaragua</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="160">Niger</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="161">Nigeria</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="162">Niue</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="163">Norfolk Island</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="164">Northern Mariana Islands</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="165">Norway</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="166">Oman</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="168">Palau</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="169">Palestinian Territory Occupied</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="170">Panama</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="171">Papua new Guinea</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="172">Paraguay</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="173">Peru</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="174">Philippines</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="175">Pitcairn Island</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="176">Poland</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="177">Portugal</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="178">Puerto Rico</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="179">Qatar</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="180">Reunion</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="181">Romania</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="182">Russia</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="183">Rwanda</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="184">Saint Helena</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="185">Saint Kitts And Nevis</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="186">Saint Lucia</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="187">Saint Pierre and Miquelon</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="188">Saint Vincent And The Grenadines</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="189">Saint-Barthelemy</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="190">Saint-Martin (French part)</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="191">Samoa</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="192">San Marino</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="193">Sao Tome and Principe</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="194">Saudi Arabia</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="195">Senegal</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="196">Serbia</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="197">Seychelles</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="198">Sierra Leone</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="199">Singapore</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="200">Slovakia</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="201">Slovenia</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="202">Solomon Islands</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="203">Somalia</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="204">South Africa</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="205">South Georgia</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="206">South Sudan</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="207">Spain</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="208">Sri Lanka</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="209">Sudan</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="210">Suriname</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="211">Svalbard And Jan Mayen Islands</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="212">Swaziland</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="213">Sweden</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="214">Switzerland</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="215">Syria</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="216">Taiwan</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="217">Tajikistan</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="218">Tanzania</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="219">Thailand</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="220">Togo</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="221">Tokelau</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="222">Tonga</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="223">Trinidad And Tobago</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="224">Tunisia</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="225">Turkey</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="226">Turkmenistan</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="227">Turks And Caicos Islands</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="228">Tuvalu</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="229">Uganda</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="230">Ukraine</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="231">United Arab Emirates</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="232">United Kingdom</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="233">United States</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="234">United States Minor Outlying Islands</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="235">Uruguay</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="236">Uzbekistan</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="237">Vanuatu</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="238">Vatican City State (Holy See)</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="239">Venezuela</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="240">Vietnam</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="241">Virgin Islands (British)</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="242">Virgin Islands (US)</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="243">Wallis And Futuna Islands</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="244">Western Sahara</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="245">Yemen</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="246">Zambia</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="247">Zimbabwe</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="248">Kosovo</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="249">CuraÃ§ao</a>
+                                            </li>
+                                            <li>
+                                              <a class="dropdown-item country-link" href="#" data-country-id="250">Sint Maarten (Dutch part)</a>
+                                            </li>
+                                          </ul>
+                                        </li>
+                                        <li data-bs-toggle="modal" data-bs-target="#earningUpdate">Revise Earning </li>
+                                      </ul>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-lg-8">
+                                <div class="insightbox">
+                                  <div class="row">
+                                    <div class="col-lg-6">
+                                      <div class="single">
+                                        <div class="text">
+                                          <p>Today’s Earnings</p>
+                                          <h3>₹ <span class="yellow animatCounter">0</span>
+                                        </h3>
+                                      </div>
+                                      <div class="image">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="102" height="49"
+                                          viewBox="0 0 102 49" fill="none">
+                                          <path
+                                            d="M2.52625 46.237C2.52625 46.237 9.46702 -6.26894 26.842 18.0528C44.2171 42.3745 51.1578 41.2574 57.7894 22.4738C65.9869 -0.744981 96.2061 19.2471 99.2368 2.5791"
+                                            stroke="#FCB859" stroke-width="4.42105" stroke-linecap="round"
+                                            stroke-linejoin="round" />
+                                          </svg>
+                                        </div>
+                                      </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                      <div class="single">
+                                        <div class="text">
+                                          <p>Last <span class="pink">7</span> Days </p>
+                                          <h3>₹ <span class="animatCounter">0</span>
+                                        </h3>
+                                      </div>
+                                      <div class="image">
+                                        <svg width="65" height="65" viewBox="0 0 65 65" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                          <circle cx="32.2149" cy="32.5306" r="31.899" fill="#21222D" />
+                                          <g clip-path="url(#clip0_1_1930)">
+                                            <path d="M23.4247 28.3311H23.7365C24.9369 28.3311 25.919 29.3132 25.919 30.5136V41.4263C25.919 42.6267 24.9369 43.6088 23.7365 43.6088H23.4247C22.2243 43.6088 21.2422 42.6267 21.2422 41.4263V30.5136C21.2422 29.3132 22.2243 28.3311 23.4247 28.3311ZM32.1549 21.7834C33.3553 21.7834 34.3374 22.7656 34.3374 23.966V41.4263C34.3374 42.6267 33.3553 43.6088 32.1549 43.6088C30.9545 43.6088 29.9723 42.6267 29.9723 41.4263V23.966C29.9723 22.7656 30.9545 21.7834 32.1549 21.7834ZM40.885 34.2551C42.0854 34.2551 43.0675 35.2372 43.0675 36.4376V41.4263C43.0675 42.6267 42.0854 43.6088 40.885 43.6088C39.6846 43.6088 38.7025 42.6267 38.7025 41.4263V36.4376C38.7025 35.2372 39.6846 34.2551 40.885 34.2551Z" fill="#F2C8ED" />
+                                          </g>
+                                          <defs>
+                                            <clipPath id="clip0_1_1930">
+                                              <rect width="37.4149" height="37.4149" fill="white" transform="translate(13.4473 13.9885)" />
+                                            </clipPath>
+                                          </defs>
+                                        </svg>
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <div class="col-lg-6">
+                                    <div class="single">
+                                      <div class="text">
+                                        <p>Last <span class="lime">30</span> days</p>
+                                        <h3>₹ <span class="animatCounter">0</span>
+                                      </h3>
+                                    </div>
+                                    <div class="image">
+                                      <svg xmlns="http://www.w3.org/2000/svg" width="73" height="52"
+                                        viewBox="0 0 73 52" fill="none">
+                                        <rect x="66.8445" y="51.9163" width="51.9162" height="6.07546" rx="3.03773"
+                                          transform="rotate(-90 66.8445 51.9163)" fill="white" />
+                                          <rect x="66.8445" y="51.9163" width="12.38" height="6.07546" rx="3.03773"
+                                            transform="rotate(-90 66.8445 51.9163)" fill="#A9DFD8" />
+                                            <rect x="50.3041" y="51.9163" width="51.9162" height="6.07541" rx="3.0377"
+                                              transform="rotate(-90 50.3041 51.9163)" fill="white" />
+                                              <rect x="50.3041" y="51.9163" width="47.1239" height="6.07547" rx="3.03773"
+                                                transform="rotate(-90 50.3041 51.9163)" fill="#A9DFD8" />
+                                                <rect x="33.7646" y="51.9163" width="51.9162" height="6.07547" rx="3.03773"
+                                                  transform="rotate(-90 33.7646 51.9163)" fill="white" />
+                                                  <rect x="33.7646" y="51.9163" width="35.942" height="6.07547" rx="3.03773"
+                                                    transform="rotate(-90 33.7646 51.9163)" fill="#A9DFD8" />
+                                                    <rect x="17.2248" y="51.9163" width="51.9162" height="6.07548" rx="3.03774"
+                                                      transform="rotate(-90 17.2248 51.9163)" fill="white" />
+                                                      <rect x="17.2248" y="51.9163" width="26.7568" height="6.07547" rx="3.03774"
+                                                        transform="rotate(-90 17.2248 51.9163)" fill="#A9DFD8" />
+                                                        <rect x="0.684143" y="51.9163" width="51.9162" height="6.07548"
+                                                          rx="3.03774" transform="rotate(-90 0.684143 51.9163)" fill="white" />
+                                                          <rect x="0.684143" y="51.9163" width="42.731" height="6.07549" rx="3.03774"
+                                                            transform="rotate(-90 0.684143 51.9163)" fill="#A9DFD8" />
+                                                          </svg>
+                                                        </div>
+                                                      </div>
+                                                    </div>
+                                                    <div class="col-lg-6">
+                                                      <div class="single">
+                                                        <div class="text">
+                                                          <p>
+                                                            <span class="blue">All Time</span> Earning</p>
+                                                            <h3>₹ <span class="animatCounter">0</span>
+                                                          </h3>
+                                                        </div>
+                                                        <div class="image">
+                                                          <svg xmlns="http://www.w3.org/2000/svg" width="102" height="49"
+                                                            viewBox="0 0 102 49" fill="none">
+                                                            <path
+                                                              d="M3 45.9738C3 45.9738 9.94077 -6.53212 27.3158 17.7896C44.6908 42.1113 51.6316 40.9942 58.2632 22.2107C66.4606 -1.00816 96.6799 18.9839 99.7105 2.31592"
+                                                              stroke="#20AEF3" stroke-width="4.42105" stroke-linecap="round"
+                                                              stroke-linejoin="round" />
+                                                            </svg>
+                                                          </div>
+                                                        </div>
+                                                      </div>
+                                                    </div>
+                                                  </div>
+                                                </div>
+                                                <div class="col-lg-4">
+                                                  <div class="earningInsightUpgrade lastEarningInsightUpgrade">
+                                                    <h3>Your <span class="white">Last Earning</span> was- <span class="yellow">
+                                                    <span
+                                                      class="white">₹</span> 10,000</span>
+                                                    </h3>
+                                                    <h4>But,if</h4>
+                                                    <p>you had <span class="lime">PREMIUM PLUS</span> package <br /> it would be around-</p>
+                                                    <h5>₹<span class="lime"> 14,500</span>
+                                                  </h5>
+                                                  <a target="_BLANK" href="https://idigitalpreneur.com/choose-plan">Upgrade Now</a>
+                                                  <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/61086895daa3958a31720250808163819.jpg" alt="rocket.svg" />
+                                                </div>
+                                              </div>
+                                            </div>
+                                          </div>
+                                          <div class="row mb4">
+                                            <div class="col-lg-8">
+                                              <div class="packagesales">
+                                                <div class="heading">
+                                                  <h2>What’s Selling?</h2>
+                                                  <div class="toggle" id="toggleSwitch">
+                                                    <div class="slider">
+                                                    </div>
+                                                    <span id="percent" class="active">%</span>
+                                                    <span id="no">No.</span>
+                                                  </div>
+                                                </div>
+                                                <div class="customtable">
+                                                  <div class="customthead">
+                                                    <div class="customtr">
+                                                      <div class="customth">#</div>
+                                                      <div class="customth">Name</div>
+                                                      <div class="customth">Popularity</div>
+                                                      <div class="customth">Sales</div>
+                                                    </div>
+                                                  </div>
+                                                  <div class="customtbody">
+                                                    <div class="customtr">
+                                                      <div class="customtd" colspan="4">No referral sales recorded.</div>
+                                                    </div>
+                                                  </div>
+                                                </div>
+                                              </div>
+                                            </div>
+                                            <div class="col-lg-4">
+                                              <div class="rank box">
+                                                <div class="heading">
+                                                  <div class="text">
+                                                    <h2>Sales by State</h2>
+                                                  </div>
+                                                  <div class="select_option">
+                                                    <div class="dropdown customDropdown">
+                                                      <button type="button" class="btn dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="true">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="12" viewBox="0 0 11 12" fill="none">
+                                                          <path d="M6.6665 5.99919V11.2518C6.69316 11.4518 6.62651 11.6651 6.47319 11.8051C6.41153 11.8669 6.33828 11.9159 6.25764 11.9493C6.177 11.9828 6.09056 12 6.00326 12C5.91596 12 5.82951 11.9828 5.74888 11.9493C5.66824 11.9159 5.59499 11.8669 5.53332 11.8051L4.1935 10.4652C4.12084 10.3941 4.06559 10.3072 4.03206 10.2113C3.99853 10.1153 3.98763 10.0129 4.0002 9.91199V5.99919H3.9802L0.140719 1.07985C0.0324728 0.940892 -0.0163702 0.764735 0.00486304 0.589873C0.0260962 0.415012 0.115679 0.255663 0.254037 0.146647C0.380687 0.0533261 0.520668 0 0.667315 0H9.99938C10.146 0 10.286 0.0533261 10.4127 0.146647C10.551 0.255663 10.6406 0.415012 10.6618 0.589873C10.6831 0.764735 10.6342 0.940892 10.526 1.07985L6.6865 5.99919H6.6665Z" fill="#A9DFD8" />
+                                                        </svg>
+                                                      </button>
+                                                      <ul class="dropdown-menu" data-popper-placement="bottom-end">
+                                                        <li>
+                                                          <a class="dropdown-item sort-option" data-sort="desc" href="#">Highest to Lowest</a>
+                                                        </li>
+                                                        <li>
+                                                          <a class="dropdown-item sort-option" data-sort="asc" href=" #">Lowest to Highest</a>
+                                                        </li>
+                                                      </ul>
+                                                    </div>
+                                                  </div>
+                                                </div>
+                                                <div class="list" id="stateList">
+                                                  <div class="single header">
+                                                    <div class="sr_no">
+                                                      <p>#</p>
+                                                    </div>
+                                                    <div class="name">
+                                                      <p>State</p>
+                                                    </div>
+                                                    <div class="userrank">
+                                                      <p>No. of Sales</p>
+                                                    </div>
+                                                  </div>
+                                                </div>
+                                              </div>
+                                              <!-- <div class="earninggrowth">
+                                              <div class="heading">
+                                                <h2>Earning Growth</h2>
+                                              </div>
+                                              <div class="image">
+                                                <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/Graph.svg" alt="Graph.svg" />
+                                              </div>
+                                              <div class="row">
+                                                <div class="col-6">
+                                                  <div class="text">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="10"
+                                                      height="10" viewBox="0 0 10 10" fill="none">
+                                                      <circle cx="4.9504" cy="4.84712" r="4.49532" fill="#A9DFD8" />
+                                                    </svg> Last Month</div>
+                                                    <div class="earning">₹ 0</div>
+                                                  </div>
+                                                  <div class="col-6">
+                                                    <div class="text">
+                                                      <svg xmlns="http://www.w3.org/2000/svg" width="10"
+                                                        height="10" viewBox="0 0 10 10" fill="none">
+                                                        <circle cx="4.7629" cy="4.84712" r="4.49532" fill="#F2C8ED" />
+                                                      </svg>This Month</div>
+                                                      <div class="earning">₹ 0</div>
+                                                    </div>
+                                                  </div>
+                                                </div> -->
+                                              </div>
+                                            </div>
+                                          </section>
+                                          <div class="modal" id="earningVideoPopup">
+                                            <div class="modal-dialog modal-dialog-centered">
+                                              <div class="modal-content">
+                                                <div class="videoPopup">
+                                                  <div class="languagesbutton">
+                                                    <div class="dropdown">
+                                                      <button type="button" class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-globe-americas" viewBox="0 0 16 16">
+                                                          <path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0M2.04 4.326c.325 1.329 2.532 2.54 3.717 3.19.48.263.793.434.743.484q-.121.12-.242.234c-.416.396-.787.749-.758 1.266.035.634.618.824 1.214 1.017.577.188 1.168.38 1.286.983.082.417-.075.988-.22 1.52-.215.782-.406 1.48.22 1.48 1.5-.5 3.798-3.186 4-5 .138-1.243-2-2-3.5-2.5-.478-.16-.755.081-.99.284-.172.15-.322.279-.51.216-.445-.148-2.5-2-1.5-2.5.78-.39.952-.171 1.227.182.078.099.163.208.273.318.609.304.662-.132.723-.633.039-.322.081-.671.277-.867.434-.434 1.265-.791 2.028-1.12.712-.306 1.365-.587 1.579-.88A7 7 0 1 1 2.04 4.327Z" />
+                                                        </svg> Select Languages</button>
+                                                        <ul class="dropdown-menu">
+                                                          <li>
+                                                            <a class="dropdown-item" href="#" videoURL="https://www.youtube.com/embed/e76XKA5rbfc?si=1R9cbJgcbN6DPfQ2" videoTitle="IDIGITALPRENEUR Dashboard Guide - Hindi">Hindi</a>
+                                                          </li>
+                                                          <li>
+                                                            <a class="dropdown-item" href="#" videoURL="https://www.youtube.com/embed/3BbTbUPouiA" videoTitle="IDIGITALPRENEUR Dashboard Guide - English">English</a>
+                                                          </li>
+                                                        </ul>
+                                                      </div>
+                                                      <button type="button" class="btn" data-bs-dismiss="modal">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                                          <path d="M16.875 7.125L7.125 16.875M7.125 7.125L16.875 16.875" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        </svg>
+                                                      </button>
+                                                    </div>
+                                                    <iframe src="https://www.youtube.com/embed/e76XKA5rbfc?si=1R9cbJgcbN6DPfQ2" title="IDIGITALPRENEUR Dashboard Guide - Hindi" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                                                    </iframe>
+                                                  </div>
+                                                </div>
+                                              </div>
+                                            </div>
+                                            <div class="modal" id="earningUpdate">
+                                              <div class="modal-dialog modal-dialog-centered">
+                                                <div class="modal-content">
+                                                  <div class="earningpopup">
+                                                    <div class="heading">
+                                                      <h4>Update your Earnings</h4>
+                                                      <button type="button" class="btn" data-bs-dismiss="modal">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                                          <path d="M16.875 7.125L7.125 16.875M7.125 7.125L16.875 16.875" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        </svg>
+                                                      </button>
+                                                    </div>
+                                                    <div class="earningform">
+                                                      <form action="">
+                                                        <div class="single">
+                                                          <div class="row">
+                                                            <div class="col-lg-3">
+                                                              <h6>Update Info</h6>
+                                                              <p>( Please Update your Details )</p>
+                                                            </div>
+                                                            <div class="col-lg-9">
+                                                              <div class="row">
+                                                                <div class="col-lg-6">
+                                                                  <div class="input">
+                                                                    <div class="icon">
+                                                                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                                                        <path d="M9 16.875C4.6575 16.875 1.125 13.3425 1.125 9C1.125 4.6575 4.6575 1.125 9 1.125C13.3425 1.125 16.875 4.6575 16.875 9C16.875 13.3425 13.3425 16.875 9 16.875ZM9 2.25C5.27625 2.25 2.25 5.27625 2.25 9C2.25 12.7238 5.27625 15.75 9 15.75C12.7238 15.75 15.75 12.7238 15.75 9C15.75 5.27625 12.7238 2.25 9 2.25Z" fill="white" />
+                                                                        <path d="M7.3125 10.125H6.1875C5.8725 10.125 5.625 9.8775 5.625 9.5625C5.625 9.2475 5.8725 9 6.1875 9H7.3125C8.24625 9 9 8.24625 9 7.3125C9 6.37875 8.24625 5.625 7.3125 5.625H6.1875C5.8725 5.625 5.625 5.3775 5.625 5.0625C5.625 4.7475 5.8725 4.5 6.1875 4.5H7.3125C8.05842 4.5 8.77379 4.79632 9.30124 5.32376C9.82868 5.85121 10.125 6.56658 10.125 7.3125C10.125 8.05842 9.82868 8.77379 9.30124 9.30124C8.77379 9.82868 8.05842 10.125 7.3125 10.125Z" fill="white" />
+                                                                        <path d="M11.8125 7.875H6.1875C5.8725 7.875 5.625 7.6275 5.625 7.3125C5.625 6.9975 5.8725 6.75 6.1875 6.75H11.8125C12.1275 6.75 12.375 6.9975 12.375 7.3125C12.375 7.6275 12.1275 7.875 11.8125 7.875ZM11.8125 5.625H6.1875C5.8725 5.625 5.625 5.3775 5.625 5.0625C5.625 4.7475 5.8725 4.5 6.1875 4.5H11.8125C12.1275 4.5 12.375 4.7475 12.375 5.0625C12.375 5.3775 12.1275 5.625 11.8125 5.625ZM8.4375 13.5C8.2575 13.5 8.0775 13.41 7.965 13.2525L5.715 9.8775C5.63732 9.75368 5.61111 9.6044 5.64196 9.46153C5.6728 9.31865 5.75827 9.19348 5.88012 9.11274C6.00196 9.032 6.15054 9.00208 6.29414 9.02936C6.43774 9.05663 6.565 9.13895 6.64875 9.25875L8.89875 12.6337C9.0675 12.8925 9 13.2413 8.74125 13.41C8.64 13.4775 8.53875 13.5 8.42625 13.5H8.4375Z" fill="white" />
+                                                                      </svg>
+                                                                    </div>
+                                                                    <input type="text" name="source[]" id="" placeholder="Source of Earning"
+                                                                      title="Only letters A to Z and spaces are allowed"
+                                                                      autocomplete="off"
+                                                                      required />
+                                                                    </div>
+                                                                  </div>
+                                                                  <div class="col-lg-6">
+                                                                    <div class="input">
+                                                                      <div class="icon">
+                                                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                                                          <path d="M9 16.875C4.6575 16.875 1.125 13.3425 1.125 9C1.125 4.6575 4.6575 1.125 9 1.125C13.3425 1.125 16.875 4.6575 16.875 9C16.875 13.3425 13.3425 16.875 9 16.875ZM9 2.25C5.27625 2.25 2.25 5.27625 2.25 9C2.25 12.7238 5.27625 15.75 9 15.75C12.7238 15.75 15.75 12.7238 15.75 9C15.75 5.27625 12.7238 2.25 9 2.25Z" fill="white" />
+                                                                          <path d="M7.3125 10.125H6.1875C5.8725 10.125 5.625 9.8775 5.625 9.5625C5.625 9.2475 5.8725 9 6.1875 9H7.3125C8.24625 9 9 8.24625 9 7.3125C9 6.37875 8.24625 5.625 7.3125 5.625H6.1875C5.8725 5.625 5.625 5.3775 5.625 5.0625C5.625 4.7475 5.8725 4.5 6.1875 4.5H7.3125C8.05842 4.5 8.77379 4.79632 9.30124 5.32376C9.82868 5.85121 10.125 6.56658 10.125 7.3125C10.125 8.05842 9.82868 8.77379 9.30124 9.30124C8.77379 9.82868 8.05842 10.125 7.3125 10.125Z" fill="white" />
+                                                                          <path d="M11.8125 7.875H6.1875C5.8725 7.875 5.625 7.6275 5.625 7.3125C5.625 6.9975 5.8725 6.75 6.1875 6.75H11.8125C12.1275 6.75 12.375 6.9975 12.375 7.3125C12.375 7.6275 12.1275 7.875 11.8125 7.875ZM11.8125 5.625H6.1875C5.8725 5.625 5.625 5.3775 5.625 5.0625C5.625 4.7475 5.8725 4.5 6.1875 4.5H11.8125C12.1275 4.5 12.375 4.7475 12.375 5.0625C12.375 5.3775 12.1275 5.625 11.8125 5.625ZM8.4375 13.5C8.2575 13.5 8.0775 13.41 7.965 13.2525L5.715 9.8775C5.63732 9.75368 5.61111 9.6044 5.64196 9.46153C5.6728 9.31865 5.75827 9.19348 5.88012 9.11274C6.00196 9.032 6.15054 9.00208 6.29414 9.02936C6.43774 9.05663 6.565 9.13895 6.64875 9.25875L8.89875 12.6337C9.0675 12.8925 9 13.2413 8.74125 13.41C8.64 13.4775 8.53875 13.5 8.42625 13.5H8.4375Z" fill="white" />
+                                                                        </svg>
+                                                                      </div>
+                                                                      <input type="text" name="income[]" id="" placeholder="Amount"
+                                                                        pattern="[0-9]+"
+                                                                        title="Only numbers are allowed"
+                                                                        oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                                                                        autocomplete="off"
+                                                                        required />
+                                                                      </div>
+                                                                    </div>
+                                                                    <div class="col-lg-6">
+                                                                      <div class="input">
+                                                                        <div class="icon">
+                                                                          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                                                            <path d="M1.5 14.25C1.5 15.525 2.475 16.5 3.75 16.5H14.25C15.525 16.5 16.5 15.525 16.5 14.25V8.25H1.5V14.25ZM14.25 3H12.75V2.25C12.75 1.8 12.45 1.5 12 1.5C11.55 1.5 11.25 1.8 11.25 2.25V3H6.75V2.25C6.75 1.8 6.45 1.5 6 1.5C5.55 1.5 5.25 1.8 5.25 2.25V3H3.75C2.475 3 1.5 3.975 1.5 5.25V6.75H16.5V5.25C16.5 3.975 15.525 3 14.25 3Z" fill="white" />
+                                                                          </svg>
+                                                                        </div>
+                                                                        <input type="text" name="from[]" class="earningupdatedaterange" placeholder="Start Date"
+                                                                          autocomplete="off"
+                                                                          required />
+                                                                        </div>
+                                                                      </div>
+                                                                      <div class="col-lg-6">
+                                                                        <div class="input">
+                                                                          <div class="icon">
+                                                                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none">
+                                                                              <path d="M1.5 14.25C1.5 15.525 2.475 16.5 3.75 16.5H14.25C15.525 16.5 16.5 15.525 16.5 14.25V8.25H1.5V14.25ZM14.25 3H12.75V2.25C12.75 1.8 12.45 1.5 12 1.5C11.55 1.5 11.25 1.8 11.25 2.25V3H6.75V2.25C6.75 1.8 6.45 1.5 6 1.5C5.55 1.5 5.25 1.8 5.25 2.25V3H3.75C2.475 3 1.5 3.975 1.5 5.25V6.75H16.5V5.25C16.5 3.975 15.525 3 14.25 3Z" fill="white" />
+                                                                            </svg>
+                                                                          </div>
+                                                                          <input type="text" name="to[]" class="earningupdatedaterange" placeholder="End Date"
+                                                                            autocomplete="off"
+                                                                            required />
+                                                                          </div>
+                                                                        </div>
+                                                                      </div>
+                                                                    </div>
+                                                                  </div>
+                                                                </div>
+                                                                <div class="actionbutton">
+                                                                  <button type="button" id="addmoredetails">
+                                                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                                                      <path d="M10 18.75C5.175 18.75 1.25 14.825 1.25 10C1.25 5.175 5.175 1.25 10 1.25C14.825 1.25 18.75 5.175 18.75 10C18.75 14.825 14.825 18.75 10 18.75ZM10 2.5C5.8625 2.5 2.5 5.8625 2.5 10C2.5 14.1375 5.8625 17.5 10 17.5C14.1375 17.5 17.5 14.1375 17.5 10C17.5 5.8625 14.1375 2.5 10 2.5Z" fill="#A9DFD8" />
+                                                                      <path d="M10 14.375C9.65 14.375 9.375 14.1 9.375 13.75V6.25C9.375 5.9 9.65 5.625 10 5.625C10.35 5.625 10.625 5.9 10.625 6.25V13.75C10.625 14.1 10.35 14.375 10 14.375Z" fill="#A9DFD8" />
+                                                                      <path d="M13.75 10.625H6.25C5.9 10.625 5.625 10.35 5.625 10C5.625 9.65 5.9 9.375 6.25 9.375H13.75C14.1 9.375 14.375 9.65 14.375 10C14.375 10.35 14.1 10.625 13.75 10.625Z" fill="#A9DFD8" />
+                                                                    </svg>
+                                                                    <span>Add More Details</span>
+                                                                  </button>
+                                                                  <button type="submit">Submit</button>
+                                                                </div>
+                                                              </form>
+                                                            </div>
+                                                          </div>
+                                                        </div>
+                                                      </div>
+                                                    </div>
+                                                    <div class="modal" id="earningVideoPopup">
+                                                      <div class="modal-dialog modal-dialog-centered">
+                                                        <div class="modal-content">
+                                                          <div class="videoPopup">
+                                                            <button type="button" class="btn" data-bs-dismiss="modal">
+                                                              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                                                <path d="M16.875 7.125L7.125 16.875M7.125 7.125L16.875 16.875" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                              </svg>
+                                                            </button>
+                                                            <iframe width="424" height="238" src="https://www.youtube.com/embed/hbx4kog76Ak" title="The Real Money Game: How to Get RICH When You Have Nothing" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                                                            </iframe>
+                                                          </div>
+                                                        </div>
+                                                      </div>
+                                                    </div>
+                                                    <div class="modal fade alertModal" id="alertModal" tabindex="-1" aria-labelledby="alertModalLabel" aria-hidden="true">
+                                                      <div class="modal-dialog modal-dialog-centered">
+                                                        <div class="modal-content">
+                                                          <div class="modal-body">
+                                                            <div class="main_body">
+                                                              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+                                                              </button>
+                                                              <div class="modal_logo">
+                                                                <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/modal-logo.svg" alt="">
+                                                                </div>
+                                                                <div class="money">
+                                                                  <img src="https://idpdefault.s3.ap-south-1.amazonaws.com/newweb/troffy.svg" alt="">
+                                                                  </div>
+                                                                  <div class="text">
+                                                                    <h4>Success</h4>
+                                                                    <p>You have updated your earning successfully.</p>
+                                                                  </div>
+                                                                </div>
+                                                              </div>
+                                                            </div>
+                                                          </div>
+                                                        </div>
+                                                      </main>
+                                                      <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.0.0/jquery.min.js"></script>
+                                                      <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.2.4/jquery.min.js"></script>
+                                                      <script src="https://cdnjs.cloudflare.com/ajax/libs/flipclock/0.7.8/flipclock.js"></script>
+                                                      <script src="https://cdnjs.cloudflare.com/ajax/libs/waypoints/2.0.3/waypoints.min.js"></script>
+                                                      <script src="https://cdn.jsdelivr.net/jquery.counterup/1.0/jquery.counterup.min.js"></script>
+                                                      <script src="https://idigitalpreneur.com/public/affiliatepanel/script/flipclock.js"></script>
+                                                      <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+                                                      <script src="https://idigitalpreneur.com/public/affiliatepanel/script/apex.js"></script>
+                                                      <script src="https://idigitalpreneur.com/public/affiliatepanel/plugins/swiper-bundle.min.js"></script>
+                                                      <script src="https://idigitalpreneur.com/public/affiliatepanel/script/swiper.js"></script>
+                                                      <script src="https://idigitalpreneur.com/public/affiliatepanel/script/script.js"></script>
+                                                      <script src="https://idigitalpreneur.com/public/affiliatepanel/script/script2.js"></script>
+                                                      <script src="https://cdn.jsdelivr.net/npm/cropperjs@1.5.13/dist/cropper.min.js"></script>
+                                                      <script>
+    $('.modal').on('hidden.bs.modal', function() {
+        $(this).find('iframe').each(function() {
+            $(this).attr("src", $(this).attr("src"));
+        });
+        $(this).find('video').each(function() {
+            this.pause();
+            this.currentTime = 0;
+        });
+    });
+</script>
+                                                      <script>
+    $(function () {
+        $('.animatCounter').each(function () {
+            var $el = $(this);
+            var txt = $el.text().trim();
+            var num = parseFloat(txt.replace(/[^0-9.]/g, ''));
+            var suffix = txt.replace(/[0-9.,\s]/g, '').trim();
+
+            if (!isNaN(num)) {
+                $el.text('0' + (suffix ? ' ' + suffix : ''));
+
+                $({ val: 0 }).animate({ val: num }, {
+                    duration: 2000,
+                    step: function (now) {
+                        let displayVal = Number.isInteger(num)
+                            ? Math.floor(now).toLocaleString('en-IN')
+                            : now.toLocaleString('en-IN', { maximumFractionDigits: 2 });
+
+                        $el.text(displayVal + (suffix ? ' ' + suffix : ''));
+                    }
+                });
+            }
+        });
+    });
+</script>
+                                                      <script>
+        document.querySelectorAll('.sidelink ul li a').forEach(link => {
+            link.addEventListener('click', function() {
+                // Sabhi <a> se 'active' class hatao
+                document.querySelectorAll('.sidelink ul li a').forEach(el => el.classList.remove('active'));
+
+                // Is clicked <a> ko 'active' class do
+                this.classList.add('active');
+
+                // Vibration effect (mostly mobile devices only)
+                if (navigator.vibrate) {
+                    navigator.vibrate(70); // vibrate for 100ms
+                }
+            });
+        });
+    </script>
+                                                      <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabTriggers = document.querySelectorAll('[data-bs-toggle="tab"]');
+
+            tabTriggers.forEach(trigger => {
+                trigger.addEventListener('shown.bs.tab', function(event) {
+                    // Get previous tab's pane ID from its data-bs-target or href
+                    let oldTabPaneId = event.relatedTarget?.getAttribute('data-bs-target') ||
+                        event.relatedTarget?.getAttribute('href');
+
+                    if (oldTabPaneId) {
+                        const oldTabPane = document.querySelector(oldTabPaneId);
+
+                        if (oldTabPane) {
+                            // Stop all iframes by resetting src
+                            oldTabPane.querySelectorAll('iframe').forEach(iframe => {
+                                const src = iframe.getAttribute('src');
+                                iframe.setAttribute('src', src);
+                            });
+
+                            // Pause all HTML5 video tags
+                            oldTabPane.querySelectorAll('video').forEach(video => {
+                                video.pause();
+                                video.currentTime = 0;
+                            });
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+                                                      <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const iframe = document.querySelector("#earningVideoPopup iframe");
+            const dropdownItems = document.querySelectorAll("#earningVideoPopup .dropdown-item");
+
+            dropdownItems.forEach(item => {
+                item.addEventListener("click", function(e) {
+                    e.preventDefault();
+
+                    const videoURL = this.getAttribute("videoURL");
+                    const videoTitle = this.getAttribute("videoTitle");
+
+                    // Autoplay ke liye URL me autoplay=1 add karna
+                    let newURL = videoURL.includes("?") ? videoURL + "&autoplay=1" : videoURL + "?autoplay=1";
+
+                    iframe.setAttribute("src", newURL);
+                    iframe.setAttribute("title", videoTitle);
+
+                    // Active class handle karna
+                    dropdownItems.forEach(el => el.classList.remove("active"));
+                    this.classList.add("active");
+                });
+            });
+        });
+    </script>
+                                                      <script type="text/javascript" src="https://cdn.jsdelivr.net/jquery/latest/jquery.min.js"></script>
+                                                      <script type="text/javascript" src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
+                                                      <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
+                                                      <script>
+    $('input[name="dates"]').daterangepicker();
+</script>
+                                                      <script>
+    $(document).on("click", ".daterangepicker .applyBtn", function() {
+        var selectDate = $(".daterangepicker").find(".drp-selected").html();
+
+        // Split by ' - ' into from and to
+        var dates = selectDate.split(' - ');
+
+        var fromDateParts = dates[0].split('/');
+        var toDateParts = dates[1].split('/');
+
+        // Convert to Y-m-d
+        var from = fromDateParts[2] + '-' + fromDateParts[0] + '-' + fromDateParts[1];
+        var to = toDateParts[2] + '-' + toDateParts[0] + '-' + toDateParts[1];
+
+        // Redirect to route with query string
+        window.location.href = "https://idigitalpreneur.com/affiliate/earning?from=" + from + "&to=" + to;
+    });
+</script>
+                                                      <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const earningVideoPopupEl = document.getElementById('earningVideoPopup');
+        const earningUpdateEl = document.getElementById('earningUpdate');
+
+        const earningVideoPopup = new bootstrap.Modal(earningVideoPopupEl);
+        const earningUpdate = new bootstrap.Modal(earningUpdateEl);
+
+        // When earningVideoPopup is shown, hide earningUpdate
+        earningVideoPopupEl.addEventListener('show.bs.modal', function() {
+            const earningUpdateInstance = bootstrap.Modal.getInstance(earningUpdateEl);
+            if (earningUpdateInstance) {
+                earningUpdateInstance.hide();
+            }
+        });
+
+        // When earningVideoPopup is hidden, show earningUpdate
+        // earningVideoPopupEl.addEventListener('hidden.bs.modal', function() {
+        //     earningUpdate.show();
+        // });
+    });
+
+
+    function initializeDatePicker(context) {
+        $(context).find('.earningupdatedaterange').daterangepicker({
+            singleDatePicker: true,
+            showDropdowns: true,
+            autoUpdateInput: false,
+            maxDate: new Date(), // future dates disable
+            locale: {
+                format: 'MM/DD/YYYY'
+            }
+        });
+
+        // ✅ Value update karna
+        $(context).find('.earningupdatedaterange').on('apply.daterangepicker', function(ev, picker) {
+            $(this).val(picker.startDate.format('MM/DD/YYYY'));
+
+            let $this = $(this);
+
+            // Agar ye "from" hai to uske saath wale "to" ko restrict kar do
+            if ($this.attr("name") === "from[]") {
+                let $toInput = $this.closest(".row").find('input[name="to[]"]');
+
+                // ✅ end-date ka minDate start-date ke barabar ya uske baad set hoga
+                $toInput.data('daterangepicker').minDate = picker.startDate.clone();
+                $toInput.val(""); // clear end date jab naya start select ho
+            }
+
+            // Agar ye "to" hai to validation check karo
+            if ($this.attr("name") === "to[]") {
+                let $fromInput = $this.closest(".row").find('input[name="from[]"]');
+                let fromDate = $fromInput.val();
+
+                if (fromDate) {
+                    let start = moment(fromDate, "MM/DD/YYYY");
+                    if (picker.startDate.isBefore(start)) {
+                        alert("❌ End Date cannot be earlier than Start Date.");
+                        $this.val(""); // reset end date
+                    }
+                } else {
+                    alert("❌ Please select Start Date first.");
+                    $this.val(""); // reset end date
+                }
+            }
+        });
+
+        // Cancel event
+        $(context).find('.earningupdatedaterange').on('cancel.daterangepicker', function(ev, picker) {
+            $(this).val('');
+        });
+    }
+
+
+    $(function() {
+        initializeDatePicker(document);
+    });
+
+    document.getElementById("addmoredetails").addEventListener("click", function() {
+        const form = document.querySelector(".earningform form");
+        const actionButton = document.querySelector(".actionbutton");
+        const originalSingle = document.querySelector(".earningform .single");
+        const allSingles = form.querySelectorAll(".single");
+        const lastSingle = allSingles[allSingles.length - 1];
+
+        // ✅ Validation: check if all required inputs of lastSingle are filled
+        let isValid = true;
+        lastSingle.querySelectorAll("input[required]").forEach(input => {
+            if (!input.value.trim()) {
+                isValid = false;
+                input.reportValidity(); // Browser ka built-in message dikhane ke liye
+            }
+        });
+
+        if (!isValid) {
+            return; // stop execution here
+        }
+
+        // ✅ Clone new block
+        const newSingle = originalSingle.cloneNode(true);
+
+        // Clear inputs in new block
+        newSingle.querySelectorAll("input").forEach(input => input.value = "");
+
+        // Remove any delete button from the clone (agar copy me aaya ho)
+        const existingDelete = newSingle.querySelector(".deletethisform");
+        if (existingDelete) existingDelete.remove();
+
+        // ✅ Sirf naye clone me delete button lagana hai
+        const deleteBtn = document.createElement("button");
+        deleteBtn.setAttribute("type", "button");
+        deleteBtn.className = "btn deletethisform";
+        deleteBtn.innerHTML = `Delete 
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="black" viewBox="0 0 24 24">
+            <path d="M7 21c-.55 0-1.021-.196-1.412-.587C5.196 20.021 5 19.55 5 19V6c-.283 0-.521-.096-.712-.288C4.096 5.52 4 5.282 4 5s.096-.52.288-.712C4.48 4.096 4.717 4 5 4h4c0-.283.096-.521.288-.713C9.48 3.096 9.717 3 10 3h4c.283 0 .521.096.713.288C14.905 3.48 15 3.717 15 4h4c.283 0 .521.096.713.288.192.192.288.429.287.712 0 .283-.096.52-.288.713C19.521 6 19.283 6 19 6v13c0 .55-.196 1.021-.587 1.413C18.021 20.804 17.55 21 17 21H7zm3-4c.283 0 .521-.096.713-.288C10.904 16.52 11 16.283 11 16V9c0-.283-.096-.521-.288-.712C10.52 8.096 10.283 8 10 8c-.283 0-.52.096-.712.288C9.096 8.48 9 8.717 9 9v7c0 .283.096.52.288.712.192.192.429.288.712.288zm4 0c.283 0 .52-.096.712-.288.192-.192.288-.429.288-.712V9c0-.283-.096-.521-.288-.712C14.52 8.096 14.283 8 14 8c-.283 0-.52.096-.712.288C13.096 8.48 13 8.717 13 9v7c0 .283.096.52.288.712.192.192.429.288.712.288z"/>
+        </svg>`;
+
+        deleteBtn.addEventListener("click", function() {
+            newSingle.remove(); // ✅ Sirf naye clone ko delete kare
+        });
+
+        newSingle.appendChild(deleteBtn);
+
+        // ✅ Insert new block
+        form.insertBefore(newSingle, actionButton);
+
+        // Call datepicker init again
+        initializeDatePicker(newSingle);
+    });
+
+
+
+    $(document).on("submit", ".earningform form", function(e) {
+        e.preventDefault();
+
+        let formData = new FormData(this);
+
+        $.ajax({
+            url: "https://idigitalpreneur.com/affiliate/update-earning",
+            type: "POST",
+            data: formData,
+            contentType: false,
+            processData: false,
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') // Laravel CSRF
+            },
+            success: function(response) {
+                console.log(response);
+                if (response.status === 'success') {
+                    $('#alertModal').modal('show');
+                    //alert(response.message); // Show success message
+                    // optionally you can clear the form or refresh earning list etc.
+                    $("#earningUpdate").modal('hide');
+                } else {
+                    alert("Unexpected response!");
+                }
+            },
+            error: function(xhr) {
+                if (xhr.status === 422) {
+                    let errors = xhr.responseJSON.errors;
+                    let errorMessage = "Validation Errors:\n";
+
+                    // Loop through errors and append to message
+                    $.each(errors, function(key, value) {
+                        errorMessage += "- " + value[0] + "\n";
+                    });
+
+                    alert(errorMessage);
+                } else {
+                    alert("Something went wrong, please try again!");
+                }
+            }
+        });
+    });
+
+    function addSearchBox() {
+        // Har dropdown.menu me check karo ki search input hai ya nahi
+        document.querySelectorAll(".country .dropdown-menu").forEach(function(ul) {
+            if (!ul.querySelector(".dropdown-search")) {
+                // Create <li> with input
+                const searchLi = document.createElement("li");
+                const searchInput = document.createElement("input");
+                searchInput.type = "text";
+                searchInput.className = "form-control dropdown-search";
+                searchInput.placeholder = "Search country...";
+                searchLi.appendChild(searchInput);
+
+                // Divider
+                const divider = document.createElement("li");
+                divider.innerHTML = '<hr class="dropdown-divider">';
+
+                // Insert at top
+                ul.prepend(divider);
+                ul.prepend(searchLi);
+            }
+        });
+    }
+
+    function bindCountrySearch() {
+        document.querySelectorAll(".country .dropdown-search").forEach(function(input) {
+            input.onkeyup = function() {
+                let filter = this.value.toLowerCase();
+                let dropdownMenu = this.closest(".dropdown-menu");
+                let items = dropdownMenu.querySelectorAll(".dropdown-item");
+
+                items.forEach(item => {
+                    let text = item.textContent.toLowerCase();
+                    item.style.display = text.includes(filter) ? "" : "none";
+                });
+            };
+        });
+    }
+
+    $(document).ready(function() {
+        $('.country-link').click(function(e) {
+            e.preventDefault(); // prevent link from navigating
+
+            var country = $(this).data('country-id');
+
+            $.ajax({
+                url: "https://idigitalpreneur.com/affiliate/get-countrywise-earning",
+                type: "POST",
+                data: {
+                    country: country,
+                    _token: "TRDqWEwz0e8id4SN5cfuNl6jOVplnLUGO4lHkCV3"
+                },
+                success: function(response) {
+                    $('#earningCounter').html(response);
+                    addSearchBox();
+                    bindCountrySearch();
+                }
+            });
+        });
+        addSearchBox();
+        bindCountrySearch();
+    });
+</script>
+                                                      <script>
+    document.querySelectorAll('.sort-option').forEach(option => {
+        option.addEventListener('click', function(e) {
+            e.preventDefault();
+
+            const sortOrder = this.dataset.sort; // asc or desc
+            const list = document.getElementById("stateList");
+            const rows = Array.from(list.querySelectorAll(".state-row"));
+
+            rows.sort((a, b) => {
+                const salesA = parseInt(a.querySelector(".userrank p").innerText) || 0;
+                const salesB = parseInt(b.querySelector(".userrank p").innerText) || 0;
+
+                return sortOrder === "asc" ? salesA - salesB : salesB - salesA;
+            });
+
+            // Re-append rows in new order
+            rows.forEach((row, index) => {
+                row.querySelector(".sr_no p").innerText = String(index + 1).padStart(2, "0"); // reset #
+                list.appendChild(row);
+            });
+        });
+    });
+</script>
+                                                      <script>
+    const toggle = document.getElementById("toggleSwitch");
+    const percent = document.getElementById("percent");
+    const no = document.getElementById("no");
+
+    toggle.addEventListener("click", () => {
+        toggle.classList.toggle("right");
+
+        const showPercent = !toggle.classList.contains("right");
+
+        // Active state in header
+        percent.classList.toggle("active", showPercent);
+        no.classList.toggle("active", !showPercent);
+
+        // Toggle table values
+        document.querySelectorAll(".percent-view").forEach(el => {
+            el.style.display = showPercent ? "block" : "none";
+        });
+        document.querySelectorAll(".count-view").forEach(el => {
+            el.style.display = showPercent ? "none" : "block";
+        });
+    });
+</script>
+                                                      <script>
+    // document.querySelectorAll(".dropdown-search").forEach(function(input) {
+    //     input.addEventListener("keyup", function() {
+    //         let filter = this.value.toLowerCase();
+    //         // Sirf is input ke parent dropdown ke items ko filter kare
+    //         let dropdownMenu = this.closest(".dropdown-menu");
+    //         let items = dropdownMenu.querySelectorAll(".dropdown-item");
+
+    //         items.forEach(item => {
+    //             let text = item.textContent.toLowerCase();
+    //             item.style.display = text.includes(filter) ? "" : "none";
+    //         });
+    //     });
+    // });
+</script>
+                                                    </body>
+                                                  </html>
